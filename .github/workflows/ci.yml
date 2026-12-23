@@ -77,6 +77,15 @@ jobs:
           java-version: "25"
           cache: maven
 
+      # The Edge package on GitHub's Ubuntu image ships its sandbox helper without the
+      # root-owned setuid bit it needs, so Edge exits at once ("Chrome instance exited").
+      # This is a runner image detail, not something a learner's PC needs.
+      - name: Repair the Edge sandbox on the runner
+        if: matrix.browser == 'edge'
+        run: |
+          sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
+          sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
+
       - name: Run the form test in ${{ matrix.browser }}
         run: ./mvnw --batch-mode --no-transfer-progress verify -Dbrowser=${{ matrix.browser }}
 
