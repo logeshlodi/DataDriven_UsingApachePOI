@@ -1,0 +1,26 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: "/"
+    schedule:
+      interval: weekly
+    open-pull-requests-limit: 5
+    labels: [dependencies]
+    # Libraries released together are bumped in one pull request, so they never drift apart.
+    groups:
+      apache-poi:
+        patterns: ["org.apache.poi:*"]
+      selenium:
+        patterns: ["org.seleniumhq.selenium:*"]
+      testng-and-junit:
+        patterns: ["org.testng:*", "org.junit:*", "org.junit.support:*"]
+      log4j:
+        patterns: ["org.apache.logging.log4j:*"]
+      maven-plugins:
+        patterns: ["org.apache.maven.plugins:*"]
+
+  - package-ecosystem: github-actions
+    directory: "/"
+    schedule:
+      interval: weekly
+    labels: [dependencies, ci]

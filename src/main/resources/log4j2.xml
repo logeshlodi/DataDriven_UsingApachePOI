@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Logging for the examples. The original code had Log4j 1 lines commented out
+  (Logger.getLogger, DOMConfigurator); Log4j 1 reached end of life in 2015, so this is Log4j 2.
+  Change level="info" to level="debug" to see every file ExcelUtils opens and saves.
+-->
+<Configuration status="warn">
+    <Appenders>
+        <Console name="Console" target="SYSTEM_OUT" follow="true">
+            <PatternLayout pattern="%d{HH:mm:ss.SSS} %-5level %c{1} - %msg%n"/>
+        </Console>
+    </Appenders>
+    <Loggers>
+        <!-- Apache POI warns about harmless details, such as an .xls file with no
+             File > Properties section; only show its errors. -->
+        <Logger name="org.apache.poi" level="error"/>
+        <Root level="info">
+            <AppenderRef ref="Console"/>
+        </Root>
+    </Loggers>
+</Configuration>

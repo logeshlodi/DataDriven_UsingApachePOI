@@ -1,0 +1,101 @@
+name: Build and test
+
+on:
+  push:
+    branches: [master, main, "modernize/**"]
+  pull_request:
+    branches: [master, main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same branch cancels the older, now-pointless run.
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Stops Selenium Manager from sending anonymous usage statistics from CI.
+  SE_AVOID_STATS: "true"
+
+jobs:
+  test:
+    name: Java 25 on ${{ matrix.os }} (Chrome, headless)
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        # Linux is the CI default; Windows matches the main development machine.
+        os: [ubuntu-latest, windows-latest]
+
+    steps:
+      - name: Check out source
+        uses: actions/checkout@v7
+
+      - name: Set up Temurin Java 25
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      # Excel tests plus the form test on the local practice page. GitHub's runners come with
+      # Chrome, and Selenium Manager finds the matching driver.
+      - name: Build and run every test
+        shell: bash
+        run: ./mvnw --batch-mode --no-transfer-progress verify
+
+      - name: Keep test reports and the results workbook
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.os }}
+          path: |
+            target/surefire-reports/
+            target/test-results/
+          if-no-files-found: warn
+          retention-days: 14
+
+  other-browsers:
+    # The same form test in Firefox and Edge, to show the DriverFactory switch working.
+    name: Form test in ${{ matrix.browser }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    strategy:
+      fail-fast: false
+      matrix:
+        browser: [firefox, edge]
+
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      # The Edge package on GitHub's Ubuntu image ships its sandbox helper without the
+      # root-owned setuid bit it needs, so Edge exits at once ("Chrome instance exited").
+      # This is a runner image detail, not something a learner's PC needs.
+      - name: Repair the Edge sandbox on the runner
+        if: matrix.browser == 'edge'
+        run: |
+          sudo chown root:root /opt/microsoft/msedge/msedge-sandbox
+          sudo chmod 4755 /opt/microsoft/msedge/msedge-sandbox
+
+      - name: Run the form test in ${{ matrix.browser }}
+        run: ./mvnw --batch-mode --no-transfer-progress verify -Dbrowser=${{ matrix.browser }}
+
+      - name: Keep test reports
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: test-results-${{ matrix.browser }}
+          path: |
+            target/surefire-reports/
+            target/test-results/
+          if-no-files-found: warn
+          retention-days: 14

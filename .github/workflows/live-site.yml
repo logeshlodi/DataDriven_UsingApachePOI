@@ -1,0 +1,45 @@
+name: Live site (demoqa.com)
+
+# Fills in the real practice form at demoqa.com with every row of the test data.
+# A public site can change or go offline without warning, so this is kept apart from the main
+# build: a red run here usually means the site changed, not that the code broke.
+on:
+  pull_request:
+    branches: [master, main]
+  schedule:
+    - cron: "0 4 * * 1" # Mondays 04:00 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+env:
+  SE_AVOID_STATS: "true"
+
+jobs:
+  live:
+    name: Form test on demoqa.com (Chrome, headless)
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      - uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: "25"
+          cache: maven
+
+      - name: Run the live test
+        run: ./mvnw --batch-mode --no-transfer-progress verify -Plive
+
+      - name: Keep test reports and the results workbook
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: live-test-results
+          path: |
+            target/surefire-reports/
+            target/test-results/
+          if-no-files-found: warn
+          retention-days: 14
