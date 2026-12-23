@@ -1,21 +1,43 @@
 <!DOCTYPE suite SYSTEM "https://testng.org/testng-1.0.dtd">
 <!--
-  Every test, in the order a beginner should read them.
+  Every lesson, in the order a beginner should read them.
   ./mvnw verify runs the same classes (Surefire 3.6+ does not read this file);
-  this suite is for running everything in order from IntelliJ or Eclipse.
-  The demoqa.com test is left out here; run it with ./mvnw verify -Plive.
+  this suite is for running the lessons in order from IntelliJ or Eclipse.
+  Lessons 1-9 need no browser. The demoqa.com test is left out here; run it with ./mvnw verify -Plive.
 -->
 <suite name="DataDriven_UsingApachePOI" verbose="1">
 
-    <test name="Reading and writing Excel with Apache POI (no browser)">
-        <classes>
-            <class name="utilities.ExcelUtilsTest"/>
-        </classes>
+    <test name="Lesson 1: open a workbook and read a cell">
+        <classes><class name="lesson01_reading.ReadCellsTest"/></classes>
     </test>
-
-    <test name="Data-driven form test on the local practice page">
-        <classes>
-            <class name="testcases.RegisterStudentTest"/>
-        </classes>
+    <test name="Lesson 2: loop over rows and cells">
+        <classes><class name="lesson02_iterating.IterateRowsTest"/></classes>
+    </test>
+    <test name="Lesson 3: cell types, dates and formulas">
+        <classes><class name="lesson03_celltypes.CellTypesTest"/></classes>
+    </test>
+    <test name="Lesson 4: create and style a workbook">
+        <classes><class name="lesson04_writing.CreateWorkbookTest"/></classes>
+    </test>
+    <test name="Lesson 5: update an existing workbook safely">
+        <classes><class name="lesson05_updating.UpdateWorkbookTest"/></classes>
+    </test>
+    <test name="Lesson 6: .xls (HSSF) versus .xlsx (XSSF)">
+        <classes><class name="lesson06_xls_vs_xlsx.XlsVersusXlsxTest"/></classes>
+    </test>
+    <test name="Lesson 7: large files with SXSSF streaming">
+        <classes><class name="lesson07_streaming.StreamingWriteTest"/></classes>
+    </test>
+    <test name="Lesson 8: TestNG DataProvider from Excel">
+        <classes><class name="lesson08_dataprovider.ExcelDataProviderTest"/></classes>
+    </test>
+    <test name="Lesson 9: rows to typed records, with validation">
+        <classes><class name="lesson09_mapping.RowToRecordTest"/></classes>
+    </test>
+    <test name="Lesson 10: the reusable ExcelUtils helper">
+        <classes><class name="utilities.ExcelUtilsTest"/></classes>
+    </test>
+    <test name="Lesson 11: data-driven Selenium form test (local practice page)">
+        <classes><class name="testcases.RegisterStudentTest"/></classes>
     </test>
 </suite>
