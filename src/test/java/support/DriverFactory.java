@@ -1,6 +1,7 @@
 package support;
 
 import java.time.Duration;
+import java.util.List;
 
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.chrome.ChromeDriver;
@@ -29,6 +30,20 @@ import org.openqa.selenium.firefox.FirefoxOptions;
  */
 public final class DriverFactory {
 
+    /**
+     * Chrome and Edge settings that make a first start reliable on build servers and in
+     * containers, and change nothing a test can see:
+     * <ul>
+     *   <li>{@code --disable-dev-shm-usage}: write shared memory to /tmp. Linux CI machines and
+     *       Docker give /dev/shm only 64 MB, and a full /dev/shm makes the page renderer hang
+     *       ("Timed out receiving message from renderer").</li>
+     *   <li>{@code --no-first-run}, {@code --no-default-browser-check}: skip the welcome pages
+     *       a fresh browser profile would open.</li>
+     * </ul>
+     */
+    private static final List<String> CHROMIUM_CI_ARGUMENTS =
+            List.of("--disable-dev-shm-usage", "--no-first-run", "--no-default-browser-check");
+
     private DriverFactory() {
     }
 
@@ -50,6 +65,7 @@ public final class DriverFactory {
                     options.addArguments("--headless=new");
                 }
                 options.addArguments("--window-size=1366,900");
+                options.addArguments(CHROMIUM_CI_ARGUMENTS);
                 yield new EdgeDriver(options);
             }
             case "chrome" -> {
@@ -59,6 +75,7 @@ public final class DriverFactory {
                 }
                 // A fixed size, because a headless window has no screen to maximise to.
                 options.addArguments("--window-size=1366,900");
+                options.addArguments(CHROMIUM_CI_ARGUMENTS);
                 yield new ChromeDriver(options);
             }
             default -> throw new IllegalArgumentException(
