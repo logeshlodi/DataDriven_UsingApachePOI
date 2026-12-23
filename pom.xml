@@ -13,6 +13,13 @@
     <description>Data-driven testing in Java: read and write Excel with Apache POI, feed TestNG and Selenium from it.</description>
     <url>https://github.com/logeshlodi/DataDriven_UsingApachePOI</url>
 
+    <licenses>
+        <license>
+            <name>MIT License</name>
+            <url>https://opensource.org/licenses/MIT</url>
+        </license>
+    </licenses>
+
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <project.reporting.outputEncoding>UTF-8</project.reporting.outputEncoding>
@@ -81,7 +88,7 @@
 
     <dependencies>
         <!-- Apache POI. poi-ooxml reads and writes .xlsx and brings in poi (the .xls part) itself.
-             The original Eclipse setup listed 49 jars from the POI download, including examples,
+             The original Eclipse setup listed 50 jars from the POI download, including examples,
              javadoc and PDF/SVG extras that the code never used. -->
         <dependency>
             <groupId>org.apache.poi</groupId>

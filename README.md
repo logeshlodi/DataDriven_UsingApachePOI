@@ -1,41 +1,158 @@
 # DataDriven_UsingApachePOI
 
-Data-driven testing in Java: read test data from Excel with Apache POI, run a Selenium test once
-per row with TestNG, and write PASS or FAIL back to a workbook.
+[![Build and test](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml)
+[![Live site](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/live-site.yml/badge.svg)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/live-site.yml)
+![Java 25](https://img.shields.io/badge/Java-25-blue)
+![Apache POI 6](https://img.shields.io/badge/Apache%20POI-6.0.1-green)
+![Selenium 4](https://img.shields.io/badge/Selenium-4.55.0-green)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-> A fuller guide (learning roadmap, interview preparation, validation report) is on its way.
+Data-driven testing in Java: read test data from Excel with Apache POI, run a test once per row
+with TestNG, drive a web form with Selenium, and write PASS or FAIL back to a workbook.
 
-## Run it
+It started in 2021 as a small Eclipse project (one helper, one Selenium test, one workbook) and
+was modernized in 2026 into a Maven project with eleven lessons, without losing the original
+example or its method names.
 
-Needs Java 25 (Temurin recommended). Maven is downloaded by the wrapper.
+## Learning objectives
+
+After the lessons you will be able to:
+
+- Open `.xlsx` and `.xls` files and read any cell, including numbers, dates, booleans and formulas.
+- Avoid the classic traps: 0-based indexes, `getLastRowNum()` vs row counts, missing cells,
+  numbers read as text.
+- Create, style and update workbooks without corrupting them or the committed test data.
+- Write sheets with 100,000+ rows using streaming.
+- Feed TestNG tests from Excel with `@DataProvider`, and map rows to typed, validated objects.
+- Build a data-driven Selenium test that is reliable locally, in CI and against a live site.
+- Explain the design choices in an interview, with their trade-offs.
+
+## Quick start
+
+Prerequisites: JDK 25 (Temurin recommended) and Git. Maven is not needed: the wrapper downloads it.
+For lesson 11 you need Chrome, Firefox or Edge; Selenium Manager downloads the matching driver.
 
 ```bash
-./mvnw verify                      # Excel tests + the form test on a local practice page (Chrome, headless)
-./mvnw verify -Dheadless=false     # watch the browser
-./mvnw verify -Dbrowser=firefox    # or edge
-./mvnw verify -Plive               # the same form test on demoqa.com
+git clone https://github.com/logeshlodi/DataDriven_UsingApachePOI.git
+cd DataDriven_UsingApachePOI
+./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
-On Windows use `mvnw.cmd` instead of `./mvnw`.
+Expect `Tests run: 43, Failures: 0`. Reports are in `target/surefire-reports/`, and the
+results workbook is `target/test-results/TestData-results.xlsx`.
 
-Results are saved to `target/test-results/TestData-results.xlsx`.
+## Lessons, in learning order
 
-## Lessons
+| # | Topic | Class | What it teaches |
+|---|---|---|---|
+| 1 | Reading | `lesson01_reading.ReadCellsTest` | Workbook > Sheet > Row > Cell, 0-based indexes, `WorkbookFactory`, why numbers need `DataFormatter` |
+| 2 | Iterating | `lesson02_iterating.IterateRowsTest` | for-each loops, `getLastRowNum()` vs `getPhysicalNumberOfRows()`, skipped empty cells, `MissingCellPolicy` |
+| 3 | Cell types | `lesson03_celltypes.CellTypesTest` | A `CellType` switch, dates, cached vs calculated formulas, errors and blanks |
+| 4 | Writing | `lesson04_writing.CreateWorkbookTest` | New workbooks, shared styles, number and date formats, merged cells, freeze panes |
+| 5 | Updating | `lesson05_updating.UpdateWorkbookTest` | Work on a copy, close before writing back, formula recalculation |
+| 6 | Formats | `lesson06_xls_vs_xlsx.XlsVersusXlsxTest` | HSSF vs XSSF, one interface for both, size limits |
+| 7 | Streaming | `lesson07_streaming.StreamingWriteTest` | `SXSSFWorkbook` for large files and what it gives up |
+| 8 | DataProvider | `lesson08_dataprovider.ExcelDataProviderTest` | `Object[][]` and `Iterator` providers, a run Y/N column, parallel rows |
+| 9 | Mapping | `lesson09_mapping.RowToRecordTest` | Rows to Java records with validation |
+| 10 | The helper | `utilities.ExcelUtilsTest` | The reusable `ExcelUtils` class the tests use |
+| 11 | Selenium | `testcases.RegisterStudentTest`, `RegisterStudentLiveTest` | The original example: one form submission per Excel row, results written back |
 
-| # | Topic | Class |
+Each lesson is a short TestNG class with comments that explain the why. Read the class, run it,
+change something, run it again. [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) adds exercises.
+
+## Running
+
+| Goal | Command |
+|---|---|
+| Everything (offline lessons + local form test) | `./mvnw verify` |
+| One lesson | `./mvnw test -Dtest=CellTypesTest` |
+| One test method | `./mvnw test -Dtest=CellTypesTest#datesAreNumbersWithADateFormat` |
+| Only the lessons, no browser | `./mvnw verify -Dexcluded.groups=live,browser` |
+| Watch the browser | `./mvnw verify -Dheadless=false` |
+| Another browser | `./mvnw verify -Dbrowser=firefox` (or `edge`) |
+| The real demoqa.com form | `./mvnw verify -Plive` |
+| Other test data | `./mvnw verify -Dtestdata.file=path/to/MyData.xlsx` |
+| In order from an IDE | right-click `testng.xml` > Run |
+
+## Project structure
+
+```text
+pom.xml                         Maven build: versions, plugins, the live profile
+mvnw, mvnw.cmd, .mvn/           Maven wrapper (Maven 3.10.3)
+testng.xml                      All lessons in order, for IDE runs
+src/main/java/utilities/
+  ExcelUtils.java               Read/write helper (original method names kept)
+  Constants.java                Paths and URL, overridable with -D properties
+src/main/resources/log4j2.xml   Logging setup
+src/test/java/
+  lesson01_reading/ ... lesson09_mapping/   The Apache POI lessons
+  utilities/ExcelUtilsTest.java             Lesson 10
+  testcases/                                Lesson 11: RegisterStudentTest, RegisterStudentLiveTest, Student
+  support/                                  DriverFactory, PracticeFormServer
+src/test/resources/
+  testData/TestData.xlsx        Students for the form test (fictional)
+  testData/LessonData.xlsx      Scores and calculator cases for lessons 2-9 (fictional)
+  practice-pages/               Local copy of the registration form
+docs/                           Roadmap, interview prep, enterprise notes, setup, migration, validation report
+.github/                        CI, live-site workflow, Dependabot, templates
+```
+
+## How the form test works
+
+```mermaid
+flowchart LR
+    A[TestData.xlsx] -->|ExcelUtils + @DataProvider| B[Student records]
+    B -->|one test per row| C[RegisterStudentTest]
+    C -->|DriverFactory| D[Chrome / Firefox / Edge]
+    D --> E[Local practice form or demoqa.com]
+    C -->|PASS / FAIL| F[target/test-results/TestData-results.xlsx]
+```
+
+- The data provider reads every non-blank row into a `Student` record.
+- Each row opens the form fresh, fills it in, submits it, waits for the confirmation dialog and
+  checks every submitted value with soft assertions.
+- The result is written to a copy of the workbook, never to the committed file.
+- By default the form is a local copy served by the JDK's HTTP server, so the test is fast and
+  never fails because a public site changed. `-Plive` runs the same steps on demoqa.com.
+
+## Configuration
+
+| Property | Default | Meaning |
 |---|---|---|
-| 1 | Open a workbook and read a cell | `lesson01_reading.ReadCellsTest` |
-| 2 | Loop over rows and cells; counting traps | `lesson02_iterating.IterateRowsTest` |
-| 3 | Cell types, dates and formulas | `lesson03_celltypes.CellTypesTest` |
-| 4 | Create and style a workbook | `lesson04_writing.CreateWorkbookTest` |
-| 5 | Update an existing workbook safely | `lesson05_updating.UpdateWorkbookTest` |
-| 6 | `.xls` (HSSF) versus `.xlsx` (XSSF) | `lesson06_xls_vs_xlsx.XlsVersusXlsxTest` |
-| 7 | Large files with SXSSF streaming | `lesson07_streaming.StreamingWriteTest` |
-| 8 | TestNG `@DataProvider` from Excel | `lesson08_dataprovider.ExcelDataProviderTest` |
-| 9 | Rows to typed records, with validation | `lesson09_mapping.RowToRecordTest` |
-| 10 | The reusable `ExcelUtils` helper | `utilities.ExcelUtilsTest` |
-| 11 | Data-driven Selenium form test | `testcases.RegisterStudentTest` (local), `RegisterStudentLiveTest` (demoqa.com) |
+| `browser` | `chrome` | `chrome`, `firefox` or `edge` |
+| `headless` | `true` (Maven) | `false` opens a visible window |
+| `testdata.file` | `src/test/resources/testData/TestData.xlsx` | Workbook for the form test |
+| `results.dir` | `target/test-results` | Where results workbooks are written |
+| `form.url` | demoqa.com practice form | Page for the live test |
 
-Lessons 1 to 10 need no browser. Run one lesson with `./mvnw test -Dtest=ReadCellsTest`.
+No secrets are needed anywhere in this project.
 
-Moving from the old Eclipse project? See [docs/MIGRATION.md](docs/MIGRATION.md).
+## CI
+
+| Workflow | When | What |
+|---|---|---|
+| `ci.yml` | every push and pull request | Java 25 on Linux and Windows with Chrome; Firefox and Edge on Linux; reports and results workbook kept 14 days |
+| `live-site.yml` | pull requests, Mondays, on demand | The form test on demoqa.com. Red here usually means the site changed |
+| `dependency-review.yml` | pull requests | Flags vulnerable new dependencies |
+| Dependabot | weekly | Grouped updates for POI, Selenium, TestNG, Log4j, plugins and actions |
+
+## More
+
+- [Learning roadmap and exercises](docs/LEARNING-ROADMAP.md)
+- [Interview preparation](docs/INTERVIEW-PREP.md)
+- [Enterprise notes: when to use Excel test data and when not](docs/ENTERPRISE-NOTES.md)
+- [Setup, IDEs and troubleshooting](docs/SETUP-AND-TROUBLESHOOTING.md)
+- [Migration from the Eclipse project](docs/MIGRATION.md)
+- [Validation report](docs/VALIDATION-REPORT.md)
+- [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
+
+## License
+
+[MIT](LICENSE). Apache POI, Selenium and TestNG keep their own (Apache 2.0) licences.
+
+## Future enhancements
+
+- Read data from CSV and JSON with the same `Student` record, to compare formats.
+- Event-model reading (`XSSFReader` / SAX) for very large input files.
+- An Allure or Extent report that links each Excel row to its screenshot.
+- Selenium Grid in Docker for parallel rows across browsers.

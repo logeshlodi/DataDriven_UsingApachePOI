@@ -1,0 +1,26 @@
+name: Bug report
+description: A lesson fails, does not compile, or the docs are wrong
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened?
+      description: Include the command you ran and the failing test or file.
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What did you expect?
+  - type: input
+    id: env
+    attributes:
+      label: Environment
+      placeholder: "Java 25, Windows 11, Chrome 145, ./mvnw verify"
+  - type: textarea
+    id: logs
+    attributes:
+      label: Output
+      description: Relevant lines from the console or target/surefire-reports.
+      render: text
