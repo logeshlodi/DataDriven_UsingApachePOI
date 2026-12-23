@@ -1,1 +1,25 @@
-/DataDriven_UsingApachePOI/
+/target/
+/test-output/
+*.log
+.idea/
+*.iml
+.env
+.env.*
+!.env.example
+
+# IDE metadata: regenerated from pom.xml by Eclipse (m2e), IntelliJ and VS Code.
+# The old root .gitignore ignored the whole DataDriven_UsingApachePOI/ project folder.
+.classpath
+.project
+.settings/
+bin/
+.vscode/*
+!.vscode/extensions.json
+
+# Excel keeps a lock file next to an open workbook
+~$*.xlsx
+~$*.xls
+
+# OS files
+.DS_Store
+Thumbs.db

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Student Registration Form (local practice copy)</title>
+<!--
+  A small stand-in for the demoqa.com practice form that RegisterStudentTest used to open.
+  It uses the same element ids (firstName, lastName, userEmail, gender-radio-1..3, userNumber,
+  currentAddress, submit) and shows the same "Thanks for submitting the form" dialog, so one test
+  runs against either page. Being local, it has no adverts, never goes offline and runs in CI.
+-->
+<style>
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 2rem auto; }
+  label { display: inline-block; min-width: 9rem; }
+  .row { margin: .6rem 0; }
+  input:invalid.touched { border-color: #c00; }
+  #modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,.4); }
+  #modal .box { background: #fff; margin: 10vh auto; padding: 1rem 1.5rem; max-width: 520px; }
+  table { border-collapse: collapse; width: 100%; }
+  td { border: 1px solid #ccc; padding: .3rem .5rem; }
+</style>
+</head>
+<body>
+<h1>Student Registration Form</h1>
+<form id="userForm" novalidate>
+  <div class="row"><label for="firstName">First name</label><input id="firstName" required placeholder="First Name"></div>
+  <div class="row"><label for="lastName">Last name</label><input id="lastName" required placeholder="Last Name"></div>
+  <div class="row"><label for="userEmail">Email</label><input id="userEmail" type="email" placeholder="name@example.com"></div>
+  <div class="row"><span style="display:inline-block;min-width:9rem">Gender</span>
+    <input type="radio" id="gender-radio-1" name="gender" value="Male" required><label for="gender-radio-1" style="min-width:0">Male</label>
+    <input type="radio" id="gender-radio-2" name="gender" value="Female"><label for="gender-radio-2" style="min-width:0">Female</label>
+    <input type="radio" id="gender-radio-3" name="gender" value="Other"><label for="gender-radio-3" style="min-width:0">Other</label>
+  </div>
+  <div class="row"><label for="userNumber">Mobile (10 digits)</label><input id="userNumber" required pattern="[0-9]{10}" maxlength="10" placeholder="Mobile Number"></div>
+  <div class="row"><label for="currentAddress">Current address</label><textarea id="currentAddress" rows="3" cols="30"></textarea></div>
+  <div class="row"><button type="submit" id="submit">Submit</button></div>
+</form>
+
+<div id="modal" role="dialog" aria-labelledby="example-modal-sizes-title-lg">
+  <div class="box">
+    <h2 id="example-modal-sizes-title-lg">Thanks for submitting the form</h2>
+    <table><tbody id="result"></tbody></table>
+    <p><button type="button" id="closeLargeModal">Close</button></p>
+  </div>
+</div>
+
+<script>
+  const form = document.getElementById('userForm');
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    form.querySelectorAll('input').forEach(i => i.classList.add('touched'));
+    if (!form.checkValidity()) {
+      return; // like the real page: nothing happens until required fields are valid
+    }
+    const value = id => document.getElementById(id).value;
+    const gender = form.querySelector('input[name=gender]:checked').value;
+    const rows = [
+      ['Student Name', value('firstName') + ' ' + value('lastName')],
+      ['Student Email', value('userEmail')],
+      ['Gender', gender],
+      ['Mobile', value('userNumber')],
+      ['Address', value('currentAddress')]
+    ];
+    const body = document.getElementById('result');
+    body.innerHTML = '';
+    rows.forEach(([label, text]) => {
+      const tr = body.insertRow();
+      tr.insertCell().textContent = label;
+      tr.insertCell().textContent = text;
+    });
+    document.getElementById('modal').style.display = 'block';
+  });
+  document.getElementById('closeLargeModal').addEventListener('click', () => {
+    document.getElementById('modal').style.display = 'none';
+    form.reset();
+  });
+</script>
+</body>
+</html>
