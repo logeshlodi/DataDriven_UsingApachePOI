@@ -1,0 +1,20 @@
+name: New learning topic
+description: Suggest an Apache POI or data-driven testing topic to add as a lesson
+labels: [enhancement, learning]
+body:
+  - type: input
+    id: topic
+    attributes:
+      label: Topic
+      placeholder: "Reading a huge sheet with the event (SAX) API"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why is it worth learning?
+      description: Where it shows up in real projects or interviews.
+  - type: textarea
+    id: example
+    attributes:
+      label: Example idea

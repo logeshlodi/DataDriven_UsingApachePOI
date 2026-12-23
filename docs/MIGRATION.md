@@ -1,6 +1,6 @@
 # Migration notes (version 1 to version 2)
 
-Version 1 was an Eclipse project in the `DataDriven_UsingApachePOI/` folder, with 49 jars added
+Version 1 was an Eclipse project in the `DataDriven_UsingApachePOI/` folder, with 110 jars (50 for POI, 60 for Selenium) added
 by hand from `D:\Automation Dependency\...`. Version 2 is a Maven project at the repository root,
 so it builds the same way on any machine, in any IDE and in CI.
 

@@ -81,7 +81,7 @@
 
     <dependencies>
         <!-- Apache POI. poi-ooxml reads and writes .xlsx and brings in poi (the .xls part) itself.
-             The original Eclipse setup listed 49 jars from the POI download, including examples,
+             The original Eclipse setup listed 50 jars from the POI download, including examples,
              javadoc and PDF/SVG extras that the code never used. -->
         <dependency>
             <groupId>org.apache.poi</groupId>
