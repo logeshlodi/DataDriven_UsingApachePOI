@@ -5,6 +5,7 @@
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Apache POI 6](https://img.shields.io/badge/Apache%20POI-6.0.1-green)
 ![Selenium 4](https://img.shields.io/badge/Selenium-4.55.0-green)
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 Data-driven testing in Java: read test data from Excel with Apache POI, run a test once per row
 with TestNG, drive a web form with Selenium, and write PASS or FAIL back to a workbook.
@@ -144,6 +145,10 @@ No secrets are needed anywhere in this project.
 - [Migration from the Eclipse project](docs/MIGRATION.md)
 - [Validation report](docs/VALIDATION-REPORT.md)
 - [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
+
+## License
+
+[MIT](LICENSE). Apache POI, Selenium and TestNG keep their own (Apache 2.0) licences.
 
 ## Future enhancements
 

@@ -52,7 +52,7 @@ or if the committed result column is filled in. `LessonData.xlsx` is new and fic
 
 New files: `pom.xml`, Maven wrapper, `log4j2.xml`, `DriverFactory`, `PracticeFormServer`, the
 local practice form, `Student`, `RegisterStudentLiveTest`, `ExcelUtilsTest`, nine lesson
-packages with `LessonData.xlsx`, `testng.xml`, workflows, Dependabot, templates and the docs.
+packages with `LessonData.xlsx`, `testng.xml`, workflows, Dependabot, templates, the docs and an MIT `LICENSE`.
 
 ## Dependency report
 

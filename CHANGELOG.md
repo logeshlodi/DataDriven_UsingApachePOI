@@ -7,6 +7,7 @@ and [docs/MIGRATION.md](docs/MIGRATION.md).
 ## [2.0.0] - 2026-12-23
 
 ### Added
+- MIT licence (PR #3).
 - Docs (PR #3): full README, learning roadmap with exercises, interview prep, enterprise notes,
   setup and troubleshooting, validation report; security policy, contributing guide, issue and
   pull request templates.
