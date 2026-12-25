@@ -2,9 +2,9 @@ name: Build and test
 
 on:
   push:
-    branches: [master, main, "modernize/**"]
+    branches: [main, "modernize/**"]
   pull_request:
-    branches: [master, main]
+    branches: [main]
   workflow_dispatch:
 
 permissions:

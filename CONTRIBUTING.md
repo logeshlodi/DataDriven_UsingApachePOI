@@ -6,7 +6,7 @@ This is a personal learning repository, but issues and pull requests are welcome
 
 1. Create a branch: `git switch -c feature/short-description`.
 2. Make the change and run `./mvnw verify`.
-3. Open a pull request into `master`. The template lists the checks; CI must pass on Linux,
+3. Open a pull request into `main`. The template lists the checks; CI must pass on Linux,
    Windows, Firefox and Edge.
 
 ## Adding a lesson or example
