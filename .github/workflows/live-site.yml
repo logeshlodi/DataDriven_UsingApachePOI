@@ -5,7 +5,7 @@ name: Live site (demoqa.com)
 # build: a red run here usually means the site changed, not that the code broke.
 on:
   pull_request:
-    branches: [master, main]
+    branches: [main]
   schedule:
     - cron: "0 4 * * 1" # Mondays 04:00 UTC
   workflow_dispatch:

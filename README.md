@@ -1,6 +1,6 @@
 # DataDriven_UsingApachePOI
 
-[![Build and test](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml/badge.svg?branch=master)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml)
+[![Build and test](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml)
 [![Live site](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/live-site.yml/badge.svg)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/live-site.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Apache POI 6](https://img.shields.io/badge/Apache%20POI-6.0.1-green)
