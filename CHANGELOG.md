@@ -1,8 +1,36 @@
 # Changelog
 
 All notable changes to this learning project. Dates are YYYY-MM-DD.
-Details and the reasons behind each change are in [docs/VALIDATION-REPORT.md](docs/VALIDATION-REPORT.md)
-and [docs/MIGRATION.md](docs/MIGRATION.md).
+Details and the reasons behind each change are in [docs/validation-report.md](docs/validation-report.md)
+and [docs/migration-notes.md](docs/migration-notes.md).
+
+## [Unreleased]
+
+### Changed: shared naming convention (2026-12-27)
+
+Folders, classes, variables and files now follow the naming convention shared by all the
+learning repos. No test, URL, locator, assertion, checked message or workbook content changed,
+and CI runs the same 43 tests.
+
+- Maven coordinates `DataDriven_UsingApachePOI:DataDriven_UsingApachePOI` are now
+  `io.github.logeshlodi:learn-apache-poi-excel`.
+- Every package moved under `io.github.logeshlodi.apachepoi`. The `lessonNN_` packages keep their
+  names; `utilities` became `excel` (`ExcelUtils`, `ExcelUtilsTest`) and `config`
+  (`Constants` renamed to `TestDataConfig`), `support` became `browser`, and `testcases` became
+  `registration` (`Student` renamed to `StudentRecord`).
+- Test data: `src/test/resources/testData/TestData.xlsx` is now
+  `src/test/resources/test-data/student-data.xlsx`, and `LessonData.xlsx` is now
+  `test-data/lesson-data.xlsx` (same sheets and cells). Results workbooks are now
+  `target/test-results/student-data-results.xlsx` and `student-data-live-results.xlsx`.
+- `testng.xml` moved to `suites/lessons.xml`.
+- Docs are lowercase kebab-case: `docs/learning-roadmap.md`, `interview-prep.md`,
+  `enterprise-notes.md`, `setup-and-troubleshooting.md`, `migration-notes.md` (was `MIGRATION.md`)
+  and `validation-report.md`.
+- Unclear variables got descriptive names (`s` -> `currentSheet`, `in`/`out` -> `inputStream`/
+  `outputStream`, `a`/`b` -> `firstOperand`/`secondOperand`, `js` -> `jsExecutor`, `xls` -> `xlsFile`
+  and others).
+- Migration: update imports to the new packages, use `TestDataConfig` instead of `Constants`, and
+  point `-Dtestdata.file` at the new path if you passed the old one.
 
 ## [2.0.0] - 2026-12-23
 

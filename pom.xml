@@ -5,11 +5,11 @@
 
     <modelVersion>4.0.0</modelVersion>
 
-    <!-- Named after the original Eclipse project, so the folder and the artifact still match. -->
-    <groupId>DataDriven_UsingApachePOI</groupId>
-    <artifactId>DataDriven_UsingApachePOI</artifactId>
+    <!-- Named after the repository's new name in the shared naming convention of the learning repos. -->
+    <groupId>io.github.logeshlodi</groupId>
+    <artifactId>learn-apache-poi-excel</artifactId>
     <version>2.0.0-SNAPSHOT</version>
-    <name>DataDriven_UsingApachePOI</name>
+    <name>learn-apache-poi-excel</name>
     <description>Data-driven testing in Java: read and write Excel with Apache POI, feed TestNG and Selenium from it.</description>
     <url>https://github.com/logeshlodi/DataDriven_UsingApachePOI</url>
 
@@ -49,7 +49,7 @@
 
         <!-- TestNG groups left out of the default run. `-Plive` runs only the live group. -->
         <excluded.groups>live</excluded.groups>
-        <!-- Browser settings read by support.DriverFactory; override with -Dbrowser=firefox -Dheadless=false -->
+        <!-- Browser settings read by browser.DriverFactory; override with -Dbrowser=firefox -Dheadless=false -->
         <browser>chrome</browser>
         <headless>true</headless>
     </properties>
@@ -175,7 +175,7 @@
                 <version>${maven.surefire.plugin.version}</version>
                 <configuration>
                     <!-- Every class ending in Test runs (Surefire's default). Surefire 3.6+ cannot
-                         read testng.xml; that file runs the lessons in order from an IDE. -->
+                         read suites/lessons.xml; that file runs the lessons in order from an IDE. -->
                     <excludedGroups>${excluded.groups}</excludedGroups>
                     <systemPropertyVariables>
                         <browser>${browser}</browser>
