@@ -1,7 +1,7 @@
-# DataDriven_UsingApachePOI
+# learn-apache-poi-excel
 
-[![Build and test](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml)
-[![Live site](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/live-site.yml/badge.svg)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/live-site.yml)
+[![Build and test](https://github.com/logeshlodi/learn-apache-poi-excel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/learn-apache-poi-excel/actions/workflows/ci.yml)
+[![Live site](https://github.com/logeshlodi/learn-apache-poi-excel/actions/workflows/live-site.yml/badge.svg)](https://github.com/logeshlodi/learn-apache-poi-excel/actions/workflows/live-site.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Apache POI 6](https://img.shields.io/badge/Apache%20POI-6.0.1-green)
 ![Selenium 4](https://img.shields.io/badge/Selenium-4.55.0-green)
@@ -33,8 +33,8 @@ Prerequisites: JDK 25 (Temurin recommended) and Git. Maven is not needed: the wr
 For lesson 11 you need Chrome, Firefox or Edge; Selenium Manager downloads the matching driver.
 
 ```bash
-git clone https://github.com/logeshlodi/DataDriven_UsingApachePOI.git
-cd DataDriven_UsingApachePOI
+git clone https://github.com/logeshlodi/learn-apache-poi-excel.git
+cd learn-apache-poi-excel
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
