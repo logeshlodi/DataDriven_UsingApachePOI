@@ -1,7 +1,7 @@
-# DataDriven_UsingApachePOI
+# learn-apache-poi-excel
 
-[![Build and test](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/ci.yml)
-[![Live site](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/live-site.yml/badge.svg)](https://github.com/logeshlodi/DataDriven_UsingApachePOI/actions/workflows/live-site.yml)
+[![Build and test](https://github.com/logeshlodi/learn-apache-poi-excel/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/logeshlodi/learn-apache-poi-excel/actions/workflows/ci.yml)
+[![Live site](https://github.com/logeshlodi/learn-apache-poi-excel/actions/workflows/live-site.yml/badge.svg)](https://github.com/logeshlodi/learn-apache-poi-excel/actions/workflows/live-site.yml)
 ![Java 25](https://img.shields.io/badge/Java-25-blue)
 ![Apache POI 6](https://img.shields.io/badge/Apache%20POI-6.0.1-green)
 ![Selenium 4](https://img.shields.io/badge/Selenium-4.55.0-green)
@@ -33,13 +33,13 @@ Prerequisites: JDK 25 (Temurin recommended) and Git. Maven is not needed: the wr
 For lesson 11 you need Chrome, Firefox or Edge; Selenium Manager downloads the matching driver.
 
 ```bash
-git clone https://github.com/logeshlodi/DataDriven_UsingApachePOI.git
-cd DataDriven_UsingApachePOI
+git clone https://github.com/logeshlodi/learn-apache-poi-excel.git
+cd learn-apache-poi-excel
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
 Expect `Tests run: 43, Failures: 0`. Reports are in `target/surefire-reports/`, and the
-results workbook is `target/test-results/TestData-results.xlsx`.
+results workbook is `target/test-results/student-data-results.xlsx`.
 
 ## Lessons, in learning order
 
@@ -54,11 +54,12 @@ results workbook is `target/test-results/TestData-results.xlsx`.
 | 7 | Streaming | `lesson07_streaming.StreamingWriteTest` | `SXSSFWorkbook` for large files and what it gives up |
 | 8 | DataProvider | `lesson08_dataprovider.ExcelDataProviderTest` | `Object[][]` and `Iterator` providers, a run Y/N column, parallel rows |
 | 9 | Mapping | `lesson09_mapping.RowToRecordTest` | Rows to Java records with validation |
-| 10 | The helper | `utilities.ExcelUtilsTest` | The reusable `ExcelUtils` class the tests use |
-| 11 | Selenium | `testcases.RegisterStudentTest`, `RegisterStudentLiveTest` | The original example: one form submission per Excel row, results written back |
+| 10 | The helper | `excel.ExcelUtilsTest` | The reusable `ExcelUtils` class the tests use |
+| 11 | Selenium | `registration.RegisterStudentTest`, `RegisterStudentLiveTest` | The original example: one form submission per Excel row, results written back |
 
 Each lesson is a short TestNG class with comments that explain the why. Read the class, run it,
-change something, run it again. [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP.md) adds exercises.
+change something, run it again. Every package sits under `io.github.logeshlodi.apachepoi`, so the
+class names above are relative to it. [docs/learning-roadmap.md](docs/learning-roadmap.md) adds exercises.
 
 ## Running
 
@@ -72,26 +73,26 @@ change something, run it again. [docs/LEARNING-ROADMAP.md](docs/LEARNING-ROADMAP
 | Another browser | `./mvnw verify -Dbrowser=firefox` (or `edge`) |
 | The real demoqa.com form | `./mvnw verify -Plive` |
 | Other test data | `./mvnw verify -Dtestdata.file=path/to/MyData.xlsx` |
-| In order from an IDE | right-click `testng.xml` > Run |
+| In order from an IDE | right-click `suites/lessons.xml` > Run |
 
 ## Project structure
 
 ```text
 pom.xml                         Maven build: versions, plugins, the live profile
 mvnw, mvnw.cmd, .mvn/           Maven wrapper (Maven 3.10.3)
-testng.xml                      All lessons in order, for IDE runs
-src/main/java/utilities/
-  ExcelUtils.java               Read/write helper (original method names kept)
-  Constants.java                Paths and URL, overridable with -D properties
+suites/lessons.xml              All lessons in order, for IDE runs
+src/main/java/io/github/logeshlodi/apachepoi/
+  excel/ExcelUtils.java         Read/write helper (original method names kept)
+  config/TestDataConfig.java    Paths and URL, overridable with -D properties
 src/main/resources/log4j2.xml   Logging setup
-src/test/java/
+src/test/java/io/github/logeshlodi/apachepoi/
   lesson01_reading/ ... lesson09_mapping/   The Apache POI lessons
-  utilities/ExcelUtilsTest.java             Lesson 10
-  testcases/                                Lesson 11: RegisterStudentTest, RegisterStudentLiveTest, Student
-  support/                                  DriverFactory, PracticeFormServer
+  excel/ExcelUtilsTest.java                 Lesson 10
+  registration/                             Lesson 11: RegisterStudentTest, RegisterStudentLiveTest, StudentRecord
+  browser/                                  DriverFactory, PracticeFormServer
 src/test/resources/
-  testData/TestData.xlsx        Students for the form test (fictional)
-  testData/LessonData.xlsx      Scores and calculator cases for lessons 2-9 (fictional)
+  test-data/student-data.xlsx   Students for the form test (fictional)
+  test-data/lesson-data.xlsx    Scores and calculator cases for lessons 2-9 (fictional)
   practice-pages/               Local copy of the registration form
 docs/                           Roadmap, interview prep, enterprise notes, setup, migration, validation report
 .github/                        CI, live-site workflow, Dependabot, templates
@@ -101,14 +102,14 @@ docs/                           Roadmap, interview prep, enterprise notes, setup
 
 ```mermaid
 flowchart LR
-    A[TestData.xlsx] -->|ExcelUtils + @DataProvider| B[Student records]
+    A[student-data.xlsx] -->|ExcelUtils + @DataProvider| B[StudentRecord rows]
     B -->|one test per row| C[RegisterStudentTest]
     C -->|DriverFactory| D[Chrome / Firefox / Edge]
     D --> E[Local practice form or demoqa.com]
-    C -->|PASS / FAIL| F[target/test-results/TestData-results.xlsx]
+    C -->|PASS / FAIL| F[target/test-results/student-data-results.xlsx]
 ```
 
-- The data provider reads every non-blank row into a `Student` record.
+- The data provider reads every non-blank row into a `StudentRecord`.
 - Each row opens the form fresh, fills it in, submits it, waits for the confirmation dialog and
   checks every submitted value with soft assertions.
 - The result is written to a copy of the workbook, never to the committed file.
@@ -121,7 +122,7 @@ flowchart LR
 |---|---|---|
 | `browser` | `chrome` | `chrome`, `firefox` or `edge` |
 | `headless` | `true` (Maven) | `false` opens a visible window |
-| `testdata.file` | `src/test/resources/testData/TestData.xlsx` | Workbook for the form test |
+| `testdata.file` | `src/test/resources/test-data/student-data.xlsx` | Workbook for the form test |
 | `results.dir` | `target/test-results` | Where results workbooks are written |
 | `form.url` | demoqa.com practice form | Page for the live test |
 
@@ -138,12 +139,12 @@ No secrets are needed anywhere in this project.
 
 ## More
 
-- [Learning roadmap and exercises](docs/LEARNING-ROADMAP.md)
-- [Interview preparation](docs/INTERVIEW-PREP.md)
-- [Enterprise notes: when to use Excel test data and when not](docs/ENTERPRISE-NOTES.md)
-- [Setup, IDEs and troubleshooting](docs/SETUP-AND-TROUBLESHOOTING.md)
-- [Migration from the Eclipse project](docs/MIGRATION.md)
-- [Validation report](docs/VALIDATION-REPORT.md)
+- [Learning roadmap and exercises](docs/learning-roadmap.md)
+- [Interview preparation](docs/interview-prep.md)
+- [Enterprise notes: when to use Excel test data and when not](docs/enterprise-notes.md)
+- [Setup, IDEs and troubleshooting](docs/setup-and-troubleshooting.md)
+- [Migration from the Eclipse project](docs/migration-notes.md)
+- [Validation report](docs/validation-report.md)
 - [Changelog](CHANGELOG.md), [Contributing](CONTRIBUTING.md), [Security](SECURITY.md)
 
 ## License
@@ -152,7 +153,7 @@ No secrets are needed anywhere in this project.
 
 ## Future enhancements
 
-- Read data from CSV and JSON with the same `Student` record, to compare formats.
+- Read data from CSV and JSON with the same `StudentRecord`, to compare formats.
 - Event-model reading (`XSSFReader` / SAX) for very large input files.
 - An Allure or Extent report that links each Excel row to its screenshot.
 - Selenium Grid in Docker for parallel rows across browsers.
