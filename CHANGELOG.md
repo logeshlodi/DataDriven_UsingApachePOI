@@ -6,6 +6,13 @@ and [docs/migration-notes.md](docs/migration-notes.md).
 
 ## [Unreleased]
 
+### Restored from the old version (2026-12-28)
+
+- `registration.RegisterStudentExample`: the original example as a plain `main` program (cells
+  read by column number in a loop, JavaScript click on the gender radio button, scroll to the
+  bottom, PASS/FAIL written to column G), next to the TestNG version. `RegisterStudentExampleTest`
+  runs it on the local practice page in CI (now 44 tests), and `suites/lessons.xml` lists it.
+
 ### Changed: shared naming convention (2026-12-27)
 
 Folders, classes, variables and files now follow the naming convention shared by all the
