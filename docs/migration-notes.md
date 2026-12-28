@@ -36,3 +36,15 @@ so it builds the same way on any machine, in any IDE and in CI.
 - IntelliJ IDEA: File > Open, pick the repository folder (it finds `pom.xml`).
 - Eclipse: File > Import > Maven > Existing Maven Projects.
 - VS Code: open the folder with the Extension Pack for Java installed.
+
+## Restored from the old version
+
+A check of version 1 (and the `laptop-files` branch) against version 2 found one way of running
+the example that version 2 had dropped. It is back:
+
+| Version 1 | Now |
+|---|---|
+| `RegisterStudentTest` as a plain `main` program: read the cells by column number in a loop, JavaScript click on the gender radio button, scroll to the bottom, write PASS/FAIL into column G | `src/test/java/io/github/logeshlodi/apachepoi/registration/RegisterStudentExample.java` (run it as a Java application), checked in CI by `RegisterStudentExampleTest`; the TestNG version `RegisterStudentTest` is unchanged |
+
+Not restored: the version 1 `TestData.xlsx` row (it held the author's own name; the fictional
+rows in `student-data.xlsx` replace it) and the `AdblockPlus.crx` extension (never committed).

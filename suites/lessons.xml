@@ -40,4 +40,7 @@
     <test name="Lesson 11: data-driven Selenium form test (local practice page)">
         <classes><class name="io.github.logeshlodi.apachepoi.registration.RegisterStudentTest"/></classes>
     </test>
+    <test name="Lesson 11, the original way: the same form as a plain main() program">
+        <classes><class name="io.github.logeshlodi.apachepoi.registration.RegisterStudentExampleTest"/></classes>
+    </test>
 </suite>

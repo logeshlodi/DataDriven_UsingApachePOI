@@ -55,7 +55,7 @@ results workbook is `target/test-results/student-data-results.xlsx`.
 | 8 | DataProvider | `lesson08_dataprovider.ExcelDataProviderTest` | `Object[][]` and `Iterator` providers, a run Y/N column, parallel rows |
 | 9 | Mapping | `lesson09_mapping.RowToRecordTest` | Rows to Java records with validation |
 | 10 | The helper | `excel.ExcelUtilsTest` | The reusable `ExcelUtils` class the tests use |
-| 11 | Selenium | `registration.RegisterStudentTest`, `RegisterStudentLiveTest` | The original example: one form submission per Excel row, results written back |
+| 11 | Selenium | `registration.RegisterStudentTest`, `RegisterStudentLiveTest`, `RegisterStudentExample` | The original example: one form submission per Excel row, results written back; `RegisterStudentExample` is the same flow as the original plain `main` program (run it as a Java application) |
 
 Each lesson is a short TestNG class with comments that explain the why. Read the class, run it,
 change something, run it again. Every package sits under `io.github.logeshlodi.apachepoi`, so the
@@ -88,7 +88,7 @@ src/main/resources/log4j2.xml   Logging setup
 src/test/java/io/github/logeshlodi/apachepoi/
   lesson01_reading/ ... lesson09_mapping/   The Apache POI lessons
   excel/ExcelUtilsTest.java                 Lesson 10
-  registration/                             Lesson 11: RegisterStudentTest, RegisterStudentLiveTest, StudentRecord
+  registration/                             Lesson 11: RegisterStudentTest, RegisterStudentLiveTest, RegisterStudentExample (main), StudentRecord
   browser/                                  DriverFactory, PracticeFormServer
 src/test/resources/
   test-data/student-data.xlsx   Students for the form test (fictional)
