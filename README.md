@@ -141,6 +141,7 @@ No secrets are needed anywhere in this project.
 
 - [Learning roadmap and exercises](docs/learning-roadmap.md)
 - [Interview preparation](docs/interview-prep.md)
+- [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview)
 - [Enterprise notes: when to use Excel test data and when not](docs/enterprise-notes.md)
 - [Setup, IDEs and troubleshooting](docs/setup-and-troubleshooting.md)
 - [Migration from the Eclipse project](docs/migration-notes.md)

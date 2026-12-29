@@ -3,6 +3,65 @@
 Questions are grouped by topic and level. Each answer is short on purpose: say it in your own
 words, then point to the lesson that shows it.
 
+## How to explain this repo in an interview
+
+**Two-minute answer**
+
+"This is my data-driven testing repository. It started in 2021 as a small Eclipse project with one Excel
+helper, one Selenium test and one workbook, and I modernized it in December 2026 into a Maven project with
+eleven lessons, keeping the original example and its method names. It runs on Java 25 with the Maven
+wrapper, Apache POI 6.0.1 (`poi-ooxml`), TestNG 7.12.0 on Surefire 3.7.0 through the JUnit Platform, Selenium
+4.55.0 and Log4j 2.26.1. Lessons 1 to 9 teach POI itself, from reading cells to streaming 100,000 rows,
+lesson 10 is the reusable `ExcelUtils` helper, and lesson 11 fills a registration form once per Excel row and
+writes PASS or FAIL to a results workbook. `./mvnw verify` runs everything against a local copy of the form.
+GitHub Actions runs it on Linux and Windows with Chrome, again in Firefox and Edge, and `live-site.yml` runs
+the same form test on demoqa.com. It shows that I make test data safe: typed, validated, and never changed by
+a test run."
+
+**Design choices and why**
+
+- **`excel/ExcelUtils` is `AutoCloseable` with per-object state.** Callers use try-with-resources, and
+  parallel rows cannot share a sheet. The original method names stay, so the old example still reads the same.
+- **Rows become typed records**: `registration/StudentRecord` for the form test, and validated records in
+  `lesson09_mapping`. A test reads `student.email()`, not a column number. The cost is one more class to keep
+  in step with the sheet.
+- **Results go to `target/test-results/`**, never to the committed `student-data.xlsx`. A run cannot leave a
+  dirty file in Git.
+- **`browser/PracticeFormServer`** serves a local copy of the form with the JDK's HTTP server. CI does not
+  fail because a public site changed; `-Plive` still checks demoqa.com.
+- **Settings come from `-D` properties**: `config/TestDataConfig` reads `testdata.file`, `results.dir` and
+  `form.url`, and `browser/DriverFactory` reads `browser` and `headless`. Other data or another browser needs
+  no code change.
+
+**One problem I solved**
+
+- **Situation:** the original `ExcelUtils` kept the workbook, sheet and cell in `static` fields, never closed
+  its streams, threw `NullPointerException` on missing cells and wrote results into the committed workbook.
+- **Task:** make it safe for parallel tests and both file formats without renaming its methods.
+- **Action:** I rewrote it with per-object state, `AutoCloseable`, `WorkbookFactory` for `.xls` and `.xlsx`,
+  null-safe reads and header lookup, and sent results to `target/test-results`.
+- **Result:** the validation report records 43 tests, 0 failures on Linux and Windows, and the form test 3 of
+  3 rows in Firefox, Edge and on the live site.
+
+**Follow-up questions to expect**
+
+- *Why `DataFormatter` for numbers?* A phone number typed in Excel is a numeric cell; `DataFormatter` returns
+  the text a person sees. [`lesson01_reading/ReadCellsTest`]
+- *How would you write a very large sheet?* `SXSSFWorkbook` streams rows to disk, but you cannot go back to
+  rows that left the window. [`lesson07_streaming/StreamingWriteTest`]
+- *How do you skip a row without deleting it?* A run Y/N column, filtered in the data provider.
+  [`lesson08_dataprovider/ExcelDataProviderTest`]
+- *How do you stop real personal data getting into the sheet?* `ExcelUtilsTest` fails if a row uses a mail
+  domain other than `example.com`, or if the committed result column is filled in.
+- *What happens when an advert covers the submit button?* The form steps fall back to a JavaScript click and
+  logs it. [`registration/RegisterStudentTest`, validation report]
+
+**If they ask what you would improve**
+
+- A Page Object for the registration form, with a `ThreadLocal` driver and `parallel = true` rows.
+- CSV and JSON data sources with the same record, to compare formats.
+- An Allure or Extent report that links each Excel row to its screenshot.
+
 ## 1. Apache POI basics (lessons 1 and 2)
 
 **Beginner**
