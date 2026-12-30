@@ -6,6 +6,13 @@ and [docs/migration-notes.md](docs/migration-notes.md).
 
 ## [Unreleased]
 
+### Interview notes (December 29, 2026)
+
+- `docs/interview-prep.md`: new first section, "How to explain this repo in an interview" (two-minute
+  answer, design choices, one problem solved, follow-up questions, what I would improve); the README's
+  More list links it.
+- README: `./mvnw verify` now reports 44 tests, not 43, since the restored example.
+
 ### Restored from the old version (2026-12-28)
 
 - `registration.RegisterStudentExample`: the original example as a plain `main` program (cells

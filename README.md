@@ -38,7 +38,7 @@ cd learn-apache-poi-excel
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
-Expect `Tests run: 43, Failures: 0`. Reports are in `target/surefire-reports/`, and the
+Expect `Tests run: 44, Failures: 0`. Reports are in `target/surefire-reports/`, and the
 results workbook is `target/test-results/student-data-results.xlsx`.
 
 ## Lessons, in learning order
@@ -141,6 +141,7 @@ No secrets are needed anywhere in this project.
 
 - [Learning roadmap and exercises](docs/learning-roadmap.md)
 - [Interview preparation](docs/interview-prep.md)
+- [How to explain this repo in an interview](docs/interview-prep.md#how-to-explain-this-repo-in-an-interview)
 - [Enterprise notes: when to use Excel test data and when not](docs/enterprise-notes.md)
 - [Setup, IDEs and troubleshooting](docs/setup-and-troubleshooting.md)
 - [Migration from the Eclipse project](docs/migration-notes.md)
