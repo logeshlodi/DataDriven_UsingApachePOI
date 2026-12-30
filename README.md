@@ -38,7 +38,7 @@ cd learn-apache-poi-excel
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
-Expect `Tests run: 43, Failures: 0`. Reports are in `target/surefire-reports/`, and the
+Expect `Tests run: 44, Failures: 0`. Reports are in `target/surefire-reports/`, and the
 results workbook is `target/test-results/student-data-results.xlsx`.
 
 ## Lessons, in learning order
