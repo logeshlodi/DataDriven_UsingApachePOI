@@ -3,6 +3,10 @@
 Work through the lessons in order. For each one: read the class top to bottom, run it, then do
 the exercise. Every exercise can be checked by running `./mvnw verify`.
 
+Brand new to testing? Do the [beginner kit](learning/start-here.md) first: [chapter 0](learning/00-start-from-zero.md)
+and the [cricket scorecard worked example](learning/worked-example-cricket.md) (`lesson00_cricket_worked_example`).
+Each stage below has a plain-English chapter in [docs/learning](learning/README.md).
+
 Prerequisites: Java basics (classes, collections, exceptions, try-with-resources) and enough
 TestNG to read `@Test`. Lesson 11 also expects basic Selenium (locators, `findElement`, waits).
 
