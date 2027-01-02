@@ -47,6 +47,11 @@ jobs:
         shell: bash
         run: ./mvnw --batch-mode --no-transfer-progress verify
 
+      - name: Test summary on the run's page
+        if: always()
+        shell: bash
+        run: python3 .github/scripts/test-summary.py "Tests on ${{ matrix.os }}" target/surefire-reports
+
       - name: Keep test reports and the results workbook
         if: always()
         uses: actions/upload-artifact@v7
@@ -88,6 +93,10 @@ jobs:
 
       - name: Run the form test in ${{ matrix.browser }}
         run: ./mvnw --batch-mode --no-transfer-progress verify -Dbrowser=${{ matrix.browser }}
+
+      - name: Test summary on the run's page
+        if: always()
+        run: python3 .github/scripts/test-summary.py "Tests in ${{ matrix.browser }}" target/surefire-reports
 
       - name: Keep test reports
         if: always()

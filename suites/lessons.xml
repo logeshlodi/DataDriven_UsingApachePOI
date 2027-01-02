@@ -3,9 +3,16 @@
   Every lesson, in the order a beginner should read them.
   ./mvnw verify runs the same classes (Surefire 3.6+ does not read this file);
   this suite is for running the lessons in order from IntelliJ or Eclipse.
-  Lessons 1-9 need no browser. The demoqa.com test is left out here; run it with ./mvnw verify -Plive.
+  Lessons 0-10 need no browser. The demoqa.com test is left out here; run it with ./mvnw verify -Plive.
 -->
 <suite name="Apache POI lessons" verbose="1">
+
+    <test name="Lesson 0: worked example, a cricket scorecard workbook">
+        <classes>
+            <class name="io.github.logeshlodi.apachepoi.lesson00_cricket_worked_example.StrikeRateTest"/>
+            <class name="io.github.logeshlodi.apachepoi.lesson00_cricket_worked_example.CricketScorecardTest"/>
+        </classes>
+    </test>
 
     <test name="Lesson 1: open a workbook and read a cell">
         <classes><class name="io.github.logeshlodi.apachepoi.lesson01_reading.ReadCellsTest"/></classes>

@@ -1,0 +1,22 @@
+// Markdown rules for the docs check (.github/workflows/docs.yml). Only the rules that catch real
+// problems a reader would notice are on; layout rules such as line length are off, so long
+// tables and command lines stay readable.
+{
+  "config": {
+    "default": false,
+    "MD001": true,  // headings go down one level at a time
+    "MD011": true,  // reversed link syntax (text)[link]
+    "MD018": true,  // a space after the # of a heading
+    "MD019": true,
+    "MD023": true,  // headings start at the beginning of the line
+    "MD025": true,  // one top-level heading per file
+    "MD034": false,
+    "MD039": true,  // no spaces inside link text
+    "MD040": false,
+    "MD042": true,  // no empty links
+    "MD045": true,  // images have alt text
+    "MD051": false  // link anchors: .github/scripts/check-docs.py checks them across files too
+  },
+  "globs": ["**/*.md"],
+  "ignores": ["target/**", "node_modules/**", "**/node_modules/**"]
+}

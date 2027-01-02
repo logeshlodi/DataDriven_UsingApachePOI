@@ -1,0 +1,73 @@
+# Checks the documentation on every change to it: broken relative links and anchors, a few
+# Markdown rules, every Mermaid diagram, and the workflow files themselves. The same workflow is in
+# each of these learning repositories. Links to web sites are not checked here, so someone else's
+# slow site cannot fail a pull request.
+name: Docs check
+
+on:
+  push:
+    branches: [main]
+    paths: ['**/*.md', '.markdownlint-cli2.jsonc', '.github/workflows/**', '.github/scripts/check-*.py']
+  pull_request:
+    paths: ['**/*.md', '.markdownlint-cli2.jsonc', '.github/workflows/**', '.github/scripts/check-*.py']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  links:
+    name: Links and anchors
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: Every relative link points to a file and a heading that exist
+        run: python3 .github/scripts/check-docs.py
+
+  markdown:
+    name: Markdown rules
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - name: markdownlint (the rules in .markdownlint-cli2.jsonc)
+        run: npx --yes markdownlint-cli2@0.25.0
+
+  diagrams:
+    name: Mermaid diagrams
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      # The runner's own Chrome draws the diagrams, so Puppeteer downloads no browser.
+      - name: Install the Mermaid CLI
+        env:
+          PUPPETEER_SKIP_DOWNLOAD: 'true'
+        run: npm install --global --no-fund --no-audit @mermaid-js/mermaid-cli@12.2.0
+      - name: Render every diagram
+        run: |
+          printf '{"executablePath":"%s","args":["--no-sandbox"]}' "$(command -v google-chrome)" > "$RUNNER_TEMP/puppeteer.json"
+          MERMAID_PUPPETEER_CONFIG="$RUNNER_TEMP/puppeteer.json" python3 .github/scripts/check-mermaid.py
+      - name: Keep the drawn diagrams
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: mermaid-diagrams
+          path: target/mermaid
+          if-no-files-found: ignore
+
+  workflows:
+    name: Workflow files (actionlint)
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      # Checks the syntax, expressions and action inputs of every workflow. Shell scripts inside
+      # them are not checked here (-shellcheck=).
+      - name: actionlint
+        run: docker run --rm -v "$PWD:/repo" --workdir /repo rhysd/actionlint:1.7.7 -color -shellcheck=

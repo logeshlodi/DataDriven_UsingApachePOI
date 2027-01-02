@@ -62,6 +62,26 @@ a test run."
 - CSV and JSON data sources with the same record, to compare formats.
 - An Allure or Extent report that links each Excel row to its screenshot.
 
+## 0. The worked example: a cricket scorecard workbook
+
+Walk-through: [worked-example-cricket.md](learning/worked-example-cricket.md).
+
+**Beginner**
+- *Walk me through one data-driven test you wrote.* "A cricket scorecard workbook has a Batting sheet with a
+  strike rate formula in every row. A data provider reads each row into a `Batter` record, and the test checks
+  the formula's result against the number the scorer wrote down and against the same rule in Java. After each
+  row, PASS or FAIL goes into the result column of a copy." [`lesson00_cricket_worked_example/CricketScorecardTest`]
+- *Why is the strike rate also tested without a workbook?* It is a rule, not something only Excel can show. A
+  plain TestNG test checks it in milliseconds, with the edge cases: 0 off 0 balls, a duck, negative runs. [`StrikeRateTest`]
+
+**Intermediate**
+- *A formula cell shows the old total after your code changed its inputs. Why?* POI writes formula text but does
+  not recalculate by itself; the file keeps the old cached result. Call `evaluateAll()` before saving, or read
+  with a `FormulaEvaluator`. [`aFourOffTheNextBallRecalculatesTheFormulas`]
+- *What would you test at the edges of a scorecard sheet?* A batter on 0 off 0 (no `#DIV/0!`), more runs in
+  boundaries than runs in total (refused by the record), overs as balls (37 balls is 6.1 overs), and a summary
+  formula that reads another sheet. [`Batter`, `ScorecardWorkbook`]
+
 ## 1. Apache POI basics (lessons 1 and 2)
 
 **Beginner**

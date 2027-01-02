@@ -14,6 +14,22 @@ It started in 2021 as a small Eclipse project (one helper, one Selenium test, on
 was modernized in 2026 into a Maven project with eleven lessons, without losing the original
 example or its method names.
 
+## New here? Start with the beginner kit
+
+Never tested software, or never written Java? Go to **[Start here](docs/learning/start-here.md)**. It
+picks a path for you (school student, fresher, manual tester, automation engineer) and tells you what
+to skip for now.
+
+| You want | Read |
+| --- | --- |
+| The order to learn in, step by step | [Learning order](docs/learning/README.md): Read, Run, Try and Check for each step |
+| Your first real test, explained slowly | [Worked example: a cricket scorecard workbook](docs/learning/worked-example-cricket.md) |
+| Plain-English chapters with cricket comparisons | [Chapter 0: start from zero](docs/learning/00-start-from-zero.md) to [Chapter 4](docs/learning/04-selenium-form.md) |
+| Commands and code on one page | [Cheat sheet](docs/cheat-sheet.md) |
+| Any word you do not know | [Glossary](docs/learning/glossary.md) |
+| How the parts fit together | [Architecture](docs/architecture.md), with three diagrams |
+| What to improve next | [Enhancement plan](docs/enhancement-plan.md) |
+
 ## Learning objectives
 
 After the lessons you will be able to:
@@ -38,13 +54,14 @@ cd learn-apache-poi-excel
 ./mvnw verify            # Windows: mvnw.cmd verify
 ```
 
-Expect `Tests run: 44, Failures: 0`. Reports are in `target/surefire-reports/`, and the
+Expect `Tests run: 63, Failures: 0`. Reports are in `target/surefire-reports/`, and the
 results workbook is `target/test-results/student-data-results.xlsx`.
 
 ## Lessons, in learning order
 
 | # | Topic | Class | What it teaches |
 |---|---|---|---|
+| 0 | Worked example | `lesson00_cricket_worked_example.CricketScorecardTest`, `StrikeRateTest` | A cricket scorecard workbook built by code: formulas and their saved results, two data providers, recalculation, PASS or FAIL in a copy ([walk-through](docs/learning/worked-example-cricket.md)) |
 | 1 | Reading | `lesson01_reading.ReadCellsTest` | Workbook > Sheet > Row > Cell, 0-based indexes, `WorkbookFactory`, why numbers need `DataFormatter` |
 | 2 | Iterating | `lesson02_iterating.IterateRowsTest` | for-each loops, `getLastRowNum()` vs `getPhysicalNumberOfRows()`, skipped empty cells, `MissingCellPolicy` |
 | 3 | Cell types | `lesson03_celltypes.CellTypesTest` | A `CellType` switch, dates, cached vs calculated formulas, errors and blanks |
@@ -86,6 +103,7 @@ src/main/java/io/github/logeshlodi/apachepoi/
   config/TestDataConfig.java    Paths and URL, overridable with -D properties
 src/main/resources/log4j2.xml   Logging setup
 src/test/java/io/github/logeshlodi/apachepoi/
+  lesson00_cricket_worked_example/          Worked example: the cricket scorecard workbook
   lesson01_reading/ ... lesson09_mapping/   The Apache POI lessons
   excel/ExcelUtilsTest.java                 Lesson 10
   registration/                             Lesson 11: RegisterStudentTest, RegisterStudentLiveTest, RegisterStudentExample (main), StudentRecord
@@ -95,6 +113,7 @@ src/test/resources/
   test-data/lesson-data.xlsx    Scores and calculator cases for lessons 2-9 (fictional)
   practice-pages/               Local copy of the registration form
 docs/                           Roadmap, interview prep, enterprise notes, setup, migration, validation report
+docs/learning/                  Beginner kit: start here, chapters 0-4, worked example, glossary
 .github/                        CI, live-site workflow, Dependabot, templates
 ```
 
@@ -135,6 +154,8 @@ No secrets are needed anywhere in this project.
 | `ci.yml` | every push and pull request | Java 25 on Linux and Windows with Chrome; Firefox and Edge on Linux; reports and results workbook kept 14 days |
 | `live-site.yml` | pull requests, Mondays, on demand | The form test on demoqa.com. Red here usually means the site changed |
 | `dependency-review.yml` | pull requests | Flags vulnerable new dependencies |
+| `docs.yml` | pushes and pull requests that change docs or workflows | Links and anchors, Markdown rules, Mermaid diagrams, actionlint |
+| `security.yml` | pushes to main, pull requests, Sundays | CodeQL (Java and workflows), gitleaks on new commits, dependency review |
 | Dependabot | weekly | Grouped updates for POI, Selenium, TestNG, Log4j, plugins and actions |
 
 ## More
